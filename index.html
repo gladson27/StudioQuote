@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Get a sample photography estimate, adjust extras and compare your choices against a budget.">
+<title>StudioQuote | Photography quote assistant</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.5 "Segoe UI",Arial,sans-serif;color:#182941;--ink:#192c45;--teal:#006858;--rule:#d9e1e4;--faint:#52677a;--mint:#e1f5ee}
+body{margin:0;background:#eff3f6}
+header,main{width:min(1040px,94%);margin-inline:auto}
+header,.brand,h2,button,form,.line,.logo{display:flex;align-items:center}
+header,.line{justify-content:space-between}
+header{padding:25px 0}
+h1,h2,p{margin:0}
+h1{font-size:1.65rem;letter-spacing:-1px;line-height:1}
+h1 span,h2 svg{color:var(--teal)}
+.logo{color:white;background:var(--teal);border-radius:14px;padding:8px;margin-right:10px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.logo svg{width:28px;height:28px}
+main{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(330px,1fr);gap:22px;align-items:start;margin-bottom:26px}
+.conversation,.slip,dialog{background:white;border:1px solid var(--rule);border-radius:20px;box-shadow:0 6px 18px #112f4906;overflow:hidden}
+h2{gap:11px;letter-spacing:-.35px;font-size:1.2rem;font-weight:650}
+.conversation{display:flex;flex-direction:column;min-height:530px;height:clamp(530px,calc(100dvh - 128px),650px)}
+.conversation h2{border-bottom:1px solid var(--rule);padding:18px 24px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;justify-content:center;gap:8px;border:1px solid #bccdce;background:white;color:var(--teal);font-weight:600;border-radius:11px;padding:10px 14px;font-size:.96rem;line-height:1.3}
+button:enabled:hover{background:var(--mint);border-color:var(--teal)}
+button:disabled{opacity:.53;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d5812c;outline-offset:2px}
+.solid{color:#fff;background:var(--teal);border:1px solid var(--teal)}
+.solid:enabled:hover{background:#004539}
+#reset{color:#263f54;border-color:#cfdbdf}
+#reset svg{width:17px;height:17px}
+.log{padding:20px 23px 6px;flex:1;overflow:auto;scrollbar-width:thin}
+.log p{padding:12px 16px;margin-bottom:12px;white-space:pre-line;max-width:92%;width:fit-content;overflow-wrap:anywhere}
+.bot{background:#edf3f5;border-radius:3px 17px 17px 17px}
+.me{color:white;background:var(--teal);border-radius:17px 3px 17px 17px;margin-left:auto}
+#suggestions{padding:10px 23px 16px;display:flex;gap:8px;flex-wrap:wrap}
+#suggestions button{font-size:.91rem;border-radius:22px;padding:9px 14px;border-color:#add5c8}
+#suggestions button[aria-pressed=true]{background:var(--mint);border-color:#459583}
+form{padding:15px 20px;border-top:1px solid var(--rule);gap:10px}
+input{background:#f8fafb;border:1px solid var(--rule);border-radius:11px;padding:12px;width:100%;min-width:0}
+input::placeholder{color:#607083}
+form button{padding:14px 19px}
+.slip{padding:23px;position:relative}
+.slip:before{content:"";display:block;background:var(--teal);height:5px;position:absolute;left:0;top:0;width:100%}
+.slip h2{margin-bottom:20px}
+.kicker{font-size:.82rem;color:var(--faint);font-weight:650;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.line{gap:12px;margin:12px 0;font-variant-numeric:tabular-nums}
+.line b{font-weight:600;white-space:nowrap}
+.total{border-top:1px dashed #aec3c6;padding:16px 0 0;margin:20px 0 15px;font-weight:600}
+.total b{color:var(--teal);font-size:1.65rem;font-weight:700;letter-spacing:-.65px}
+#copyQuote{width:100%;padding:13px}
+#notice:not(:empty){margin-top:10px;color:var(--teal);text-align:center;font-size:.9rem}
+.info{padding:12px 14px;background:var(--mint);color:#005747;border-radius:10px;margin:12px 0 20px;font-size:.95rem}
+.over{background:#fff0da;color:#854114}
+.fine{font-size:.9rem;color:var(--faint);margin:14px 9px}
+dialog{padding:24px;width:min(455px,94vw)}
+textarea{display:block;resize:vertical;width:100%;height:230px;margin-block:16px}
+dialog::backdrop{background:#16304377}
+@media(max-width:800px){
+  main{grid-template-columns:1fr;gap:16px}
+  main,header{width:min(620px,94%)}
+  header{padding:16px 0}
+  .conversation{height:auto;min-height:0}
+  .log{min-height:210px;max-height:44dvh;flex:none;padding:15px}
+  .conversation h2{padding:15px}
+  #suggestions,form{padding:12px}
+  #suggestions button{padding:8px 10px}
+  .slip{padding:18px}
+  h1{font-size:1.36rem}
+  .logo{padding:6px;margin-right:6px}
+  #reset{padding:10px}
+  .log p{max-width:97%}
+}
+@media print{body{background:white}header,main{width:98%}.conversation{height:auto}.log{max-height:none}.slip,.conversation{break-inside:avoid}}
+
+</style>
+
+
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="lens" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m14.3 8 5 8.65M9.7 8h10M7.4 12l5-8.66M9.7 16l-5-8.66M14.3 16h-10M16.6 12l-5 8.66"/></symbol>
+ <symbol id="restart" viewBox="0 0 24 24"><path d="M3 10A9 9 0 1 1 5 18M3 4v6h6"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+ <symbol id="chat" viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-6 4V5a1 1 0 0 1 1-1Z"/><path d="M7 9h10M7 13h6"/></symbol>
+ <symbol id="receipt" viewBox="0 0 24 24"><path d="m5 2 3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2Z M9 9h6M9 14h5"/></symbol>
+</svg>
+<header>
+  <div class="brand"><span class="logo"><svg><use href="#lens"/></svg></span><h1>Studio<span>Quote</span></h1></div>
+  <button id="reset"><svg><use href="#restart"/></svg>New quote</button>
+</header>
+<main>
+<section class="conversation">
+  <h2><svg><use href="#chat"/></svg>Photography assistant</h2>
+  <div class="log" id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
+  <div id="suggestions" aria-label="Quick replies"></div>
+  <form id="ask">
+    <input id="query" type="text" required maxlength="180" autocomplete="off" aria-label="Describe your event, extras or budget" placeholder="Try “Wedding with a drone under ₹30,000”">
+    <button class="solid" type="submit">Send</button>
+  </form>
+</section>
+<aside>
+ <div class="slip">
+   <h2><svg><use href="#receipt"/></svg>Your estimate</h2>
+   <div id="details" aria-live="polite"></div>
+   <button id="copyQuote" class="solid"><svg><use href="#copy"/></svg>Copy estimate</button>
+   <div id="notice" role="status"></div>
+ </div>
+ <p class="fine">Sample rates in Indian rupees. Travel and taxes are excluded. This estimate does not reserve a date.</p>
+</aside>
+</main>
+<dialog id="copyBox"><h2>Copy your estimate</h2><textarea readonly aria-label="Estimate text"></textarea><button id="closeBox">Close</button></dialog>
+<script>
+"use strict";
+const Studio = (() => {
+  const packages = [
+    {label:"Wedding", cost:22000, pattern:/\b(wedding|marriage|weddings)\b/i},
+    {label:"Roce", cost:10000, pattern:/\broce\b/i},
+    {label:"Holy Communion", cost:8000, pattern:/\bcommunion\b/i}
+  ];
+  const options = [
+    {label:"Drone",cost:4500,pattern:/\b(drone|aerial)\b/i},
+    {label:"Reel",cost:3000,pattern:/\b(reels?|short video)\b/i},
+    {label:"Album",cost:5000,pattern:/\b(albums?|photobook)\b/i}
+  ];
+  const money = n => "₹" + n.toLocaleString("en-IN");
+  const fresh = () => ({event:null, extras:[], budget:null});
+  const rows = s => s.event ? [s.event, ...s.extras] : [];
+  const total = s => rows(s).reduce((sum,r)=>sum+r.cost,0);
+  const services = list => list.map(o => o.label + " " + money(o.cost)).join(" · ");
+  const greeting = "Hi! I can put together a photography estimate. Which event are you planning?\n\nChoose an event below or type your event, extras and budget in one message.";
+  function balance(s) {
+    if (s.budget===null || !s.event) return "";
+    const left=s.budget-total(s);
+    if (!left) return "Exactly on budget.";
+    return left>0 ? money(left)+" left in your budget." : money(-left)+" over budget.";
+  }
+  function suggest(s) {
+    if (s.budget===null || total(s)<=s.budget) return "";
+    if (s.event.cost>s.budget) return "The base package alone costs "+money(s.event.cost)+". Try a higher budget.";
+    const subsets = [[]];
+    for (const e of s.extras) subsets.push(...subsets.map(list=>[...list,e]));
+    const choice=subsets.map(list=>({list,sum:list.reduce((a,b)=>a+b.cost,0)}))
+      .filter(x=>total(s)-x.sum<=s.budget).sort((a,b)=>a.sum-b.sum)[0];
+    return "Remove "+choice.list.map(e=>e.label.toLowerCase()).join(" and ")+" to bring it to "+money(total(s)-choice.sum)+".";
+  }
+  function reply(s, input) {
+    const q = input.trim().toLowerCase();
+    if (/^(reset|start over|new quote|restart)$/.test(q)) {
+      Object.assign(s,fresh());return greeting;
+    }
+    if (/^(help|options|what can you do)[?.!]*$/.test(q)) return "Try “Wedding with a reel”, “Add drone”, “Remove reel” or “Budget 25000”. Type “reset” to start over.";
+    if (/^(rates|prices|price list|packages|show prices|show rates)[?.!]*$/.test(q))
+      return "Photography packages\n"+services(packages)+"\n\nOptional extras\n"+services(options);
+    const events=packages.filter(p=>p.pattern.test(q));
+    if(events.length>1) return "I can price one event at a time. Please choose one event.";
+    const extras=options.filter(p=>p.pattern.test(q));
+    const clean=q.replace(/,/g,"").replace(/(₹|rs\.?|inr)\s*/gi,"");
+    const number=clean.match(/(?:budget(?:\s+of|\s+is)?|under|below|within|up to|limit|maximum|max|^)[\s:=]*(\d+(?:\.\d+)?)\s*(k|lakh|lakhs)?\b/) ||
+      (/(₹|rs\.?\s*\d|inr)/i.test(q) && clean.match(/(\d+(?:\.\d+)?)\s*(k)?\b/));
+    const removeBudget=/(remove|clear|no|delete) (my )?budget/.test(q);
+    const budget=number ? Math.round(Number(number[1])*(number[2]==="k"?1000:number[2]?100000:1)) : null;
+    if(number && (!Number.isSafeInteger(budget)||budget<1||budget>100000000))return "Enter a budget between ₹1 and ₹10,00,00,000.";
+    if(events.length && events[0]!==s.event){s.event=events[0];s.extras=[];}
+    if(removeBudget) s.budget=null;
+    else if(number) s.budget=budget;
+    if(!s.event){
+      if(extras.length) return "Extras cost "+services(extras)+". Choose the event first, then add extras.";
+      return (s.budget!==null?"Budget set to "+money(s.budget)+". ":"")+"Which event should I quote? Choose Wedding, Roce or Holy Communion.";
+    }
+    const clearExtras=/\b(base only|no extras|remove all extras|remove extras|photography only)\b/.test(q);
+    if(clearExtras)s.extras=[];
+    for(const e of extras){
+      const before=q.slice(0,q.search(e.pattern));
+      const commands=before.match(/\b(add|include|with|plus|remove|exclude|drop|without|no|delete|skip)\b/g)||[];
+      const remove=/^(remove|exclude|drop|without|no|delete|skip)$/.test(commands.at(-1)||"");
+      if(remove) s.extras=s.extras.filter(v=>v!==e);
+      else if(!s.extras.includes(e)) s.extras.push(e);
+    }
+    const summary=/\b(price|total|quote|estimate|cost|summary|how much)\b/.test(q);
+    if(!extras.length&&!events.length&&!number&&!removeBudget&&!clearExtras&&!summary)
+      return "I can price photography, a drone, a reel or an album. Try “Add reel” or “Budget 25000”.";
+    const base=s.event.label+" photography";
+    const extra=s.extras.length?" with "+s.extras.map(e=>e.label.toLowerCase()).join(" + "):"";
+    const amount=base+extra+" comes to "+money(total(s))+".";
+    const advice=suggest(s);
+    if(s.budget!==null) return amount+"\n"+balance(s)+(advice?" "+advice:"");
+    return amount+"\n"+(s.extras.length?"Set a budget or adjust the extras below.":"Would you like to add a drone, a reel or an album?");
+  }
+  function quote(s){
+    return ["StudioQuote | Sample estimate",...rows(s).map(x=>x.label+"  "+money(x.cost)),
+      "Total  "+money(total(s)),...(s.budget!==null?["Budget  "+money(s.budget),balance(s)]:[]),
+      "Travel and taxes excluded. No date reserved."].join("\n");
+  }
+  return {packages,options,money,fresh,rows,total,greeting,balance,reply,quote};
+})();
+if(typeof module!=="undefined")module.exports=Studio;
+
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const state=Studio.fresh();
+const money=Studio.money;
+function el(tag,cls,text){
+  const node=document.createElement(tag);
+  node.className=cls;
+  if(text!==undefined)node.textContent=text;
+  return node;
+}
+function line(a,b,cls=""){
+  const row=el("div","line "+cls);
+  row.append(el("span","",a),el("b","",b));
+  return row;
+}
+function bubble(text,cls){
+  $("log").append(el("p",cls,text));
+}
+function send(text){
+  text=text.trim();
+  if(!text)return;
+  if(/^(new quote|restart|start over|reset)$/i.test(text)){reset();return;}
+  bubble(text,"me");
+  bubble(Studio.reply(state,text),"bot");
+  $("query").value="";
+  update();
+}
+function quick(label,phrase,pressed){
+  const b=el("button","",label);
+  if(pressed!==undefined)b.setAttribute("aria-pressed",String(pressed));
+  b.onclick=()=>send(phrase);
+  $("suggestions").append(b);
+}
+function update(){
+  $("notice").textContent="";
+  $("suggestions").replaceChildren();
+  const details=$("details");
+  details.replaceChildren();
+  $("copyQuote").disabled=!state.event;
+  if(!state.event){
+    details.append(el("p","kicker","Photography packages"));
+    for(const p of Studio.packages){
+      details.append(line(p.label,money(p.cost)));
+      quick(p.label,p.label);
+    }
+    quick("All rates","Show rates");
+    details.append(el("div","info",state.budget===null?"Choose an event to start your estimate.":"Your budget is "+money(state.budget)+"."));
+  }else{
+    details.append(el("p","kicker","Selected services"));
+    for(const [i,r] of Studio.rows(state).entries())details.append(line(r.label+(i===0?" photography":""),money(r.cost)));
+    details.append(line("Estimated total",money(Studio.total(state)),"total"));
+    if(state.budget!==null){
+      details.append(line("Budget",money(state.budget)));
+      details.append(el("div","info"+(state.budget<Studio.total(state)?" over":""),Studio.balance(state)));
+    }else details.append(el("div","info","Type a budget to see how much you have left."));
+    for(const op of Studio.options){
+      const included=state.extras.includes(op);
+      quick(included?"Remove "+op.label:op.label+" +"+money(op.cost),(included?"Remove ":"Add ")+op.label,included);
+    }
+    if(state.budget!==null)quick("Clear budget","Clear budget");
+    else quick("All rates","Show rates");
+  }
+  $("log").scrollTop=$("log").scrollHeight;
+}
+function reset(){
+  Object.assign(state,Studio.fresh());
+  $("log").replaceChildren();
+  $("query").value="";
+  bubble(Studio.greeting,"bot");
+  update();
+}
+$("ask").onsubmit=e=>{e.preventDefault();send($("query").value);};
+$("reset").onclick=reset;
+$("copyQuote").onclick=async()=>{
+  const quote=Studio.quote(state);
+  try{
+    await navigator.clipboard.writeText(quote);
+    $("notice").textContent="Estimate copied.";
+  }catch{
+    const area=document.querySelector("textarea");
+    area.value=quote;
+    $("copyBox").showModal();
+    area.select();
+  }
+};
+$("closeBox").onclick=()=>$("copyBox").close();
+reset();
+
+</script>
+</body>
+</html>
